@@ -31,13 +31,13 @@ def poly_integral(poly, C=0):
 
     integral = [C]
 
-    for i in range(len(poly)):
-        coef = poly[i] / (i + 1)
+    for i, coef in enumerate(poly):
+        result = coef / (i + 1)
 
-        if coef.is_integer() if isinstance(coef, float) else True:
-            coef = int(coef)
+        if result.is_integer():
+            result = int(result)
 
-        integral.append(coef)
+        integral.append(result)
 
     while len(integral) > 1 and integral[-1] == 0:
         integral.pop()
