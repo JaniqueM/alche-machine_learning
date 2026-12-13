@@ -60,4 +60,3 @@ class Binomial:
             result += self.pmf(i)
 
         return result
-
