@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Binomial distribution"""
+"""Normal distribution"""
 
 
-class Binomial:
-    """Represents a binomial distribution"""
+class Normal:
+    """Represents a normal distribution"""
 
-    def __init__(self, data=None, n=1, p=0.5):
+    def __init__(self, data=None, mean=0., stddev=1.):
         if data is None:
-            self.n = n
-            self.p = p
+            self.mean = mean
+            self.stddev = stddev
         else:
             if not isinstance(data, list):
                 raise TypeError("data must be a list")
@@ -16,47 +16,56 @@ class Binomial:
             if len(data) < 2:
                 raise ValueError("data must contain multiple values")
 
-            mean = sum(data) / len(data)
-            variance = sum((x - mean) ** 2 for x in data) / len(data)
+            self.mean = sum(data) / len(data)
 
-            self.p = 1 - variance / mean
-            self.n = round(mean / self.p)
-            self.p = mean / self.n
+            variance = sum(
+                (x - self.mean) ** 2 for x in data
+            ) / len(data)
 
-        if self.n <= 0:
-            raise ValueError("n must be a positive value")
+            self.stddev = variance ** 0.5
 
-        if self.p <= 0 or self.p >= 1:
-            raise ValueError("p must be greater than 0 and less than 1")
+        if self.stddev <= 0:
+            raise ValueError("stddev must be a positive value")
 
-    def pmf(self, k):
-        """Calculates the PMF"""
+    def z_score(self, x):
+        """Calculates the z-score of a given x-value"""
+        return (x - self.mean) / self.stddev
 
-        if not isinstance(k, int):
-            k = int(k)
+    def pdf(self, x):
+        """Calculates the PDF for a given x-value"""
 
-        if k < 0 or k > self.n:
-            return 0
+        z = self.z_score(x)
 
-        combination = 1
+        return (
+            2.718281828459045 ** (-0.5 * z ** 2)
+            / (2.5066282746310002 * self.stddev)
+        )
 
-        for i in range(1, k + 1):
-            combination *= (self.n - i + 1) / i
+    def cdf(self, x):
+        """Calculates the CDF for a given x-value"""
 
-        return combination * self.p ** k * (1 - self.p) ** (self.n - k)
+        z = (x - self.mean) / (
+            self.stddev * 1.4142135623730951
+        )
 
-    def cdf(self, k):
-        """Calculates the CDF"""
+        sign = 1
+        if z < 0:
+            sign = -1
+            z = -z
 
-        if not isinstance(k, int):
-            k = int(k)
+        t = 1 / (1 + 0.3275911 * z)
 
-        if k < 0 or k > self.n:
-            return 0
+        a1 = 0.254829592
+        a2 = -0.284496736
+        a3 = 1.421413741
+        a4 = -1.453152027
+        a5 = 1.061405429
 
-        result = 0
+        erf = 1 - (
+            (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1)
+            * t * 2.718281828459045 ** (-z * z)
+        )
 
-        for i in range(k + 1):
-            result += self.pmf(i)
+        erf *= sign
 
-        return result
+        return 0.5 * (1 + erf)
