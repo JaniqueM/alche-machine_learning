@@ -46,3 +46,17 @@ class Poisson:
         exp_value = 1.0 / exp_value
 
         return (self.lambtha ** k * exp_value) / factorial
+
+    def cdf(self, k):
+        """Calculate the cumulative distribution function for k successes."""
+        if not isinstance(k, int):
+            k = int(k)
+
+        if k < 0:
+            return 0
+
+        cdf = 0
+        for i in range(k + 1):
+            cdf += self.pmf(i)
+
+        return cdf
