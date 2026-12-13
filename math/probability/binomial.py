@@ -33,8 +33,32 @@ class Binomial:
             ) / len(data)
 
             self.p = 1 - (variance / mean)
-
             self.n = round(mean / self.p)
-
             self.p = float(mean / self.n)
             self.n = int(self.n)
+
+    def pmf(self, k):
+        """Calculate the PMF for a given number of successes."""
+
+        if not isinstance(k, int):
+            k = int(k)
+
+        if k < 0 or k > self.n:
+            return 0
+
+        def factorial(num):
+            result = 1
+            for i in range(1, num + 1):
+                result *= i
+            return result
+
+        combination = (
+            factorial(self.n) /
+            (factorial(k) * factorial(self.n - k))
+        )
+
+        return (
+            combination *
+            (self.p ** k) *
+            ((1 - self.p) ** (self.n - k))
+        )
