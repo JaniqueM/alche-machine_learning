@@ -6,12 +6,7 @@ class Poisson:
     """Represents a Poisson distribution."""
 
     def __init__(self, data=None, lambtha=1.):
-        """Initialize a Poisson distribution.
-
-        Args:
-            data: List of observations used to estimate lambtha.
-            lambtha: Expected number of occurrences per time frame.
-        """
+        """Initialize a Poisson distribution."""
         if data is None:
             if lambtha <= 0:
                 raise ValueError("lambtha must be a positive value")
@@ -25,23 +20,23 @@ class Poisson:
             self.lambtha = float(sum(data) / len(data))
 
     def pmf(self, k):
-        """Calculate the probability mass function for k successes.
-
-        Args:
-            k: Number of successes.
-
-        Returns:
-            The PMF value for k.
-        """
-        import math
-
+        """Calculate the probability mass function for k successes."""
         if not isinstance(k, int):
             k = int(k)
 
         if k < 0:
             return 0
 
-        return (
-            (self.lambtha ** k * math.exp(-self.lambtha))
-            / math.factorial(k)
-        )
+        # Calculate k! (factorial)
+        factorial = 1
+        for i in range(1, k + 1):
+            factorial *= i
+
+        # Calculate e^(-lambtha) using a series approximation
+        exp_value = 1
+        term = 1
+        for i in range(1, 100):
+            term *= -self.lambtha / i
+            exp_value += term
+
+        return (self.lambtha ** k * exp_value) / factorial
