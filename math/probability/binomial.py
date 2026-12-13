@@ -20,7 +20,6 @@ class Binomial:
 
     def pmf(self, k):
         """Calculates the PMF for a given number of successes"""
-        import math
 
         if not isinstance(k, int):
             k = int(k)
@@ -28,14 +27,15 @@ class Binomial:
         if k < 0 or k > self.n:
             return 0
 
-        combination = math.factorial(self.n) / (
-            math.factorial(k) * math.factorial(self.n - k)
-        )
+        combination = 1
+        for i in range(1, k + 1):
+            combination = combination * (self.n - i + 1) / i
 
         return combination * (self.p ** k) * ((1 - self.p) ** (self.n - k))
 
     def cdf(self, k):
         """Calculates the CDF for a given number of successes"""
+
         if not isinstance(k, int):
             k = int(k)
 
