@@ -23,3 +23,25 @@ class Poisson:
                 raise ValueError("data must contain multiple values")
 
             self.lambtha = float(sum(data) / len(data))
+
+    def pmf(self, k):
+        """Calculate the probability mass function for k successes.
+
+        Args:
+            k: Number of successes.
+
+        Returns:
+            The PMF value for k.
+        """
+        import math
+
+        if not isinstance(k, int):
+            k = int(k)
+
+        if k < 0:
+            return 0
+
+        return (
+            (self.lambtha ** k * math.exp(-self.lambtha))
+            / math.factorial(k)
+        )
