@@ -40,7 +40,9 @@ class Poisson:
         term = 1.0
 
         for i in range(1, 200):
-            term *= -self.lambtha / i
+            term *= self.lambtha / i
             exp_value += term
+
+        exp_value = 1.0 / exp_value
 
         return (self.lambtha ** k * exp_value) / factorial
