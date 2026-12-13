@@ -36,14 +36,23 @@ class Poisson:
         for i in range(1, k + 1):
             factorial *= i
 
+        # Calculate exp(-lambtha) using range reduction
+        x = -self.lambtha
+        squarings = 0
+
+        while abs(x) > 0.5:
+            x /= 2
+            squarings += 1
+
         exp_value = 1.0
         term = 1.0
 
-        for i in range(1, 200):
-            term *= self.lambtha / i
+        for i in range(1, 100):
+            term *= x / i
             exp_value += term
 
-        exp_value = 1.0 / exp_value
+        for i in range(squarings):
+            exp_value *= exp_value
 
         return (self.lambtha ** k * exp_value) / factorial
 
