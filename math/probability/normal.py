@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Normal distribution"""
 
+import math
+
 
 class Normal:
     """Represents a normal distribution."""
@@ -40,9 +42,14 @@ class Normal:
 
     def pdf(self, x):
         """Calculate the PDF for a given x-value."""
-        pi = 3.1415926536
-        e = 2.7182818285
+        exponent = -0.5 * self.z_score(x) ** 2
 
-        exponent = -0.5 * ((x - self.mean) / self.stddev) ** 2
+        return (
+            1 / (self.stddev * math.sqrt(2 * math.pi))
+        ) * math.exp(exponent)
 
-        return (1 / (self.stddev * (2 * pi) ** 0.5)) * (e ** exponent)
+    def cdf(self, x):
+        """Calculate the CDF for a given x-value."""
+        z = self.z_score(x)
+
+        return 0.5 * (1 + math.erf(z / math.sqrt(2)))
