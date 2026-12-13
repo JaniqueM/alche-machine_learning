@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
+"""Module defining a Poisson distribution."""
+
 
 class Poisson:
+    """Represents a Poisson distribution."""
+
     def __init__(self, data=None, lambtha=1.):
+        """Initialize a Poisson distribution.
+
+        Args:
+            data: List of observations used to estimate lambtha.
+            lambtha: Expected number of occurrences per time frame.
+        """
         if data is None:
             if lambtha <= 0:
                 raise ValueError("lambtha must be a positive value")
