@@ -41,7 +41,7 @@ class Normal:
     def pdf(self, x):
         """Calculate the PDF for a given x-value."""
         pi = 3.1415926536
-        e = 2.7182818285
+        e = 2.718281828459045
 
         exponent = -0.5 * self.z_score(x) ** 2
 
@@ -51,6 +51,8 @@ class Normal:
 
     def cdf(self, x):
         """Calculate the CDF for a given x-value."""
+        e = 2.718281828459045
+
         z = self.z_score(x) / (2 ** 0.5)
 
         t = 1 / (1 + 0.3275911 * abs(z))
