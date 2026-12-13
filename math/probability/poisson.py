@@ -6,7 +6,12 @@ class Poisson:
     """Represents a Poisson distribution."""
 
     def __init__(self, data=None, lambtha=1.):
-        """Initialize a Poisson distribution."""
+        """Initialize a Poisson distribution.
+
+        Args:
+            data: List of observations used to estimate lambtha.
+            lambtha: Expected number of occurrences per time frame.
+        """
         if data is None:
             if lambtha <= 0:
                 raise ValueError("lambtha must be a positive value")
@@ -27,15 +32,14 @@ class Poisson:
         if k < 0:
             return 0
 
-        # Calculate k! (factorial)
         factorial = 1
         for i in range(1, k + 1):
             factorial *= i
 
-        # Calculate e^(-lambtha) using a series approximation
-        exp_value = 1
-        term = 1
-        for i in range(1, 100):
+        exp_value = 1.0
+        term = 1.0
+
+        for i in range(1, 200):
             term *= -self.lambtha / i
             exp_value += term
 
