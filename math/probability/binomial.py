@@ -17,13 +17,11 @@ class Binomial:
                 raise ValueError("data must contain multiple values")
 
             mean = sum(data) / len(data)
-
             variance = sum((x - mean) ** 2 for x in data) / len(data)
 
-            self.p = 1 - (variance / mean)
-            self.n = mean / self.p
-
-            self.n = round(self.n)
+            self.p = 1 - variance / mean
+            self.n = round(mean / self.p)
+            self.p = mean / self.n
 
         if self.n <= 0:
             raise ValueError("n must be a positive value")
@@ -45,7 +43,7 @@ class Binomial:
         for i in range(1, k + 1):
             combination *= (self.n - i + 1) / i
 
-        return combination * (self.p ** k) * ((1 - self.p) ** (self.n - k))
+        return combination * self.p ** k * (1 - self.p) ** (self.n - k)
 
     def cdf(self, k):
         """Calculates the CDF"""
@@ -62,3 +60,4 @@ class Binomial:
             result += self.pmf(i)
 
         return result
+
